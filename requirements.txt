@@ -1,0 +1,3 @@
+# Dependencias Python para CivicWorks Platform (Argentina 2026)
+# Scripts de carga de base de datos y procesamiento del Censo INDEC 2022
+mysql-connector-python>=8.0.33

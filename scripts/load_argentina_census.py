@@ -108,6 +108,19 @@ def load_into_mysql(records):
 
     cursor = conn.cursor()
 
+    # Ensure table exists before querying or clearing
+    cursor.execute('''
+    CREATE TABLE IF NOT EXISTS locality_demographics (
+        codgl VARCHAR(50) PRIMARY KEY,
+        province_name VARCHAR(100),
+        city_name VARCHAR(255),
+        total_population INT,
+        housing_units INT,
+        approval_threshold DOUBLE DEFAULT 0.05
+    );
+    ''')
+    conn.commit()
+
     # Clear old dummy records where province_name was placeholder 'Argentina'
     print("Cleaning up old dummy placeholder records...")
     cursor.execute("DELETE FROM locality_demographics WHERE province_name = 'Argentina'")

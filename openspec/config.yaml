@@ -1,0 +1,35 @@
+schema: spec-driven
+
+context: |
+  CivicWorks Platform is an open civic tech platform for Argentine public works (Ley 13.064).
+  Target locale: es-AR (Spanish - Argentina).
+  Currency: $ ARS (Argentine Pesos).
+  Demographics: INDEC Censo Nacional 2022 across 2,291 localities.
+  Architecture: Spring Boot backend (:8081), Spring Cloud Gateway (:8085), Flutter Web frontend.
+  Citizen voting and project sponsorship are 100% free and gated only by civic quorum tiers.
+  All files must be saved in UTF-8 without BOM.
+
+rules:
+  proposal:
+    - Focus on civic value and architectural alignment
+    - Explicitly state whether the change is free for citizens
+    - Identify all impacted backend endpoints and Flutter screens
+  specs:
+    - Include concrete WHEN/THEN acceptance scenarios
+    - Define civic demographic boundaries where applicable
+  design:
+    - Document data model changes, API routes, and Flutter state management
+    - Ensure offline fallback mechanisms are documented
+  tasks:
+    - Include verification steps (mvn test, flutter test, flutter analyze)
+    - Break tasks into testable, discrete units
+
+operations:
+  apply:
+    guidance:
+      - Always run flutter analyze and ensure 0 errors and 0 warnings
+      - Run backend test suite (mvn test) and verify 100% pass rate
+      - Ensure UTF-8 without BOM on all modified files
+  archive:
+    guidance:
+      - Document demographic impact and verification status in changelog

@@ -1,0 +1,16 @@
+{
+  "@@font_names": [
+    {
+      "name": "Material Icons",
+      "weight": "400",
+      "style": "normal",
+      "webfont": "MaterialIcons-Regular"
+    },
+    {
+      "name": "Font Awesome 7 Free",
+      "weight": "400",
+      "style": "normal", 
+      "webfont": "Font-Awesome-7-Free-Regular-400"
+    }
+  ]
+}

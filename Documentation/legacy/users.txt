@@ -1,0 +1,5 @@
+r2 = requests.post(f'{BASE}/login', json={'email': 'maria.fernandez@citizen.com', 'password': 'Vecina2025!'}) id=8 Ciudadana, id=9 Empresa) 
+print(f'Login citizen -> {r2.status_code}: {r2.text[:200]}')
+
+# Login company
+r3 = requests.post(f'{BASE}/login', json={'email': 'contacto@austral.com.ar', 'password': 'Empresa2025!'})

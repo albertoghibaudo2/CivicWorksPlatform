@@ -1,0 +1,62 @@
+# Issues identified in CivicWorksPlatform audit for assignment to specialists
+
+## ISSUE 1: US-013 Rating System & Final Validation Dialog (Frontend)
+File: frontend/lib/screens/
+Priority: HIGH
+Assignee: Frontend Engineer (26496f4a-571a-488a-a0f5-898177f72232)
+
+Description:
+- Implement US-013: Final Validation Dialog for rating final project completion
+- Create dialog that appears when all milestones are COMPLETED
+- Rating system: 5 stars (1-5) + mandatory review text
+- Backend validation: only CITIZEN users can rate, max 1 rating per user/project
+- Display historical ratings with averages using fl_chart package
+
+
+## ISSUE 2: US-011 Project Dashboard (Backend/Analytics) 
+File: backend/src/main/java/com/civicworks/controller/StatisticsController.java
+Priority: HIGH
+Assignee: Java Spring Engineer (321af13f-96e0-4f31-bccf-3da9effe90ee)
+
+Description:  
+- Implement US-011 Transparency Dashboard with analytics aggregation
+- Endpoints needed:
+  * GET /api/statistics/projects/{id}/investments - total by locality
+  * GET /api/statistics/companies/ranking - efficiency ranking (days delayed avg)
+  * GET /api/statistics/trust-score - citizen validation confidence indicator
+  * POST /api/statistics/export/csv - export data in open format
+
+
+## ISSUE 3: Dashboard Statistics Test Coverage
+File: backend/src/test/java/
+
+
+Priority: MEDIUM  
+Assignee: DevOps QA Engineer (6b7d0d2d-8c02-4a48-82bb-b43d6e7d90b4)
+
+Description:
+- Write unit tests for statistics aggregation accuracy
+- Verify dashboard totals match Transaction table sum of confirmed payments  
+- Test milestone validation triggers update statistics in real-time after each vote
+
+
+## ISSUE 4: API Contract Completeness Documentation
+File: docs/API_CONTRACT.md
+Priority: MEDIUM
+Assignee: Code Reviewer & Prompt Optimizer (70e7aba2-3c96-447f-a4d6-d7d3db655cbc)
+
+Description:
+- Document rating POST /api/works/{projectId}/rate endpoint  
+- Add @Operation annotations for all controller endpoints 
+- Document untyped request bodies with proper DTO creation
+
+
+## ISSUE 5: Censo Data Validation Pipeline (Admin Tool)
+File: backend/src/main/java/com/civicworks/controller/AdminCensusController.java
+Priority: HIGH
+Assignee: Java Spring Engineer (321af13f-96e0-4f31-bccf-3da9effe90ee)  
+Note: US-014 marked as functional but admin tool not implemented
+
+Description:
+- Implement POST /api/admin/census/upload for census data CSV import
+

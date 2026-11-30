@@ -1,0 +1,5 @@
+<!-- Placeholder SVG minimal for CivicWorks location icon -->
+<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48">
+  <circle cx="24" cy="24" r="20" fill="#E3F2FD"/>
+  <rect x="16" y="28" width="16" height="4" fill="#1976D2"/>
+</svg>

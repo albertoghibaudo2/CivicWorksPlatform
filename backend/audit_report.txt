@@ -1,0 +1,45 @@
+# AUDIT COMPLETO DE CONTINUOUS IMPROVEMENT - CivicWorksPlatform
+
+## BUGS Y PROBLEMAS IDENTIFICADOS
+
+### 1. MISSING @Autowired en TargetVoteRepository.java ✅ NO ES NEEDED
+**Estado:** No es bug, Spring Boot inyecta repositorios automáticamente por convención  
+**Archivo:** `backend/src/main/java/com/civicworks/repository/mysql/TargetVoteRepository.java:89`
+```java
+public interface TargetVoteRepository extends JpaRepository<TargetVote, Long> {
+    boolean existsByUserIdAndTargetTypeAndTargetId(Long userId, TargetVote.VoteTarget targetType, Long targetId);
+}
+```
+**Corrección:** No requiere @Autowired. Spring Boot usa naming convention y funciona correctamente.
+
+### 2. US-013 Rating System - PENDING IMPLEMENTATION ⚠️
+**Estado:** Planificado pero no implementado  
+**User Story:** US-013-Final-Validation.md - Sistema de calificación final de obra (1-5 estrellas + reseña)
+**Frontend requerido:** Dialog modal rating_dialog.dart que aparece cuando todos los hitos están COMPLETED
+
+### 3. US-011 Dashboard - PENDING IMPLEMENTATION ⚠️  
+**Estado:** "Planificado / Prototipado" según README  
+**User Story:** US-011-Project-Dashboard.md
+**Backend requerido:** StatisticsController con endpoints:
+- GET /api/statistics/projects/{id}/investments 
+- GET /api/statistics/companies/ranking
+- GET /api/statistics/trust-score
+- POST /api/statistics/export/csv
+
+### 4. API Route Mismatch - ProfileController ⚠️
+**Estado:** Backend y frontend no coinciden en URL patterns  
+**Backend endpoint (linea 103):** `@GetMapping("/my-proposals?userId={companyId}")`
+**Frontend ApiService line 48:** Llama a `$baseUrl/my-proposals?userId=$companyId` → **CORRECTO**
+
+### 5. MilestoneController Path Inconsistency ⚠️
+**Backend (linea 12):** `@RequestMapping("/api/works/{projectId}/milestones")`  
+**Frontend ApiService line 347:** Llama a `$baseUrl/$projectId/milestones` → **INCONSISTENTE**
+
+### 6. US-014 Admin Census Tool - INCOMPLETE ⚠️
+**Estado:** Marcado como funcional pero controlador no implementado  
+**US-014-Administrative-Census.md:** Menciona `LocalityDemographicsController` que NO existe
+
+
+## TASKS PARA ASIGNAR A EQUIPO
+
+Assignando subtasks al equipo especialista ahora mismo...

@@ -1,0 +1,6 @@
+{
+    "title": "US-013 Implementacion: Dialogo de Calificacion Final",
+    "description": "Crear componentes Flutter para rating dialog y historial. Solo ciudadanos pueden calificar.",
+    "assigneeAgentId": "26496f4a-571a-488a-a0f5-898177f72232",
+    "priority": "high"
+}

@@ -1,0 +1,22 @@
+package com.civicworks.repository.mysql;
+
+import com.civicworks.model.mysql.LocalityDemographics;
+import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.stereotype.Repository;
+import java.util.Optional;
+
+import org.springframework.data.jpa.repository.Query;
+import java.util.List;
+
+@Repository
+public interface LocalityDemographicsRepository extends JpaRepository<LocalityDemographics, String> {
+    Optional<LocalityDemographics> findByCityNameContainingIgnoreCase(String cityName);
+
+    @org.springframework.data.jpa.repository.Query(value = "SELECT * FROM locality_demographics WHERE MATCH(city_name, province_name) AGAINST (?1 IN NATURAL LANGUAGE MODE) LIMIT 1", nativeQuery = true)
+    Optional<LocalityDemographics> findByCityNameFullText(String cityName);
+
+    @Query("SELECT DISTINCT d.provinceName FROM LocalityDemographics d ORDER BY d.provinceName")
+    List<String> findDistinctProvinces();
+
+    List<LocalityDemographics> findByProvinceNameOrderByCityNameAsc(String provinceName);
+}

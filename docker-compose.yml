@@ -1,0 +1,102 @@
+services:
+  civic-mysql:
+    image: mysql:8.0
+    container_name: civic_mysql_db
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD}
+      MYSQL_DATABASE: ${MYSQL_DATABASE}
+    ports:
+      - "${MYSQL_PORT}:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-u", "root", "-p${MYSQL_ROOT_PASSWORD}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    command: >
+      --innodb-buffer-pool-size=256M
+      --innodb-log-file-size=64M
+      --innodb-flush-log-at-trx-commit=2
+      --slow-query-log=ON
+      --slow-query-log-file=/var/lib/mysql/slow-query.log
+      --long-query-time=2
+      --log-queries-not-using-indexes=ON
+      --max-connections=200
+      --innodb-buffer-pool-instances=4
+      --innodb-io-capacity=2000
+      --innodb-read-io-threads=4
+      --innodb-write-io-threads=4
+      --character-set-server=utf8mb4
+      --collation-server=utf8mb4_unicode_ci
+
+  civic-redis:
+    image: redis:7.0-alpine
+    container_name: civic_redis_db
+    ports:
+      - "${REDIS_PORT}:6379"
+    volumes:
+      - redis_data:/data
+
+  civic-elasticsearch:
+    image: docker.elastic.co/elasticsearch/elasticsearch:8.10.2
+    container_name: civic_elasticsearch
+    environment:
+      - discovery.type=single-node
+      - xpack.security.enabled=false
+      - "ES_JAVA_OPTS=-Xms512m -Xmx512m"
+    ports:
+      - "9200:9200"
+    volumes:
+      - es_data:/usr/share/elasticsearch/data
+
+  civic-zookeeper:
+    image: confluentinc/cp-zookeeper:7.4.0
+    container_name: civic_zookeeper
+    environment:
+      ZOOKEEPER_CLIENT_PORT: 2181
+      ZOOKEEPER_TICK_TIME: 2000
+
+  civic-kafka:
+    image: confluentinc/cp-kafka:7.4.0
+    container_name: civic_kafka
+    depends_on:
+      - civic-zookeeper
+    ports:
+      - "9092:9092"
+    environment:
+      KAFKA_BROKER_ID: 1
+      KAFKA_ZOOKEEPER_CONNECT: civic-zookeeper:2181
+      KAFKA_ADVERTISED_LISTENERS: PLAINTEXT://localhost:9092,PLAINTEXT_INTERNAL://civic-kafka:29092
+      KAFKA_LISTENER_SECURITY_PROTOCOL_MAP: PLAINTEXT:PLAINTEXT,PLAINTEXT_INTERNAL:PLAINTEXT
+      KAFKA_INTER_BROKER_LISTENER_NAME: PLAINTEXT_INTERNAL
+      KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: 1
+
+  civic-mysql-backup:
+    image: mysql:8.0
+    container_name: civic_mysql_backup
+    depends_on:
+      civic-mysql:
+        condition: service_healthy
+    volumes:
+      - ./scripts:/scripts
+      - backup_data:/backups
+    environment:
+      MYSQL_HOST: civic-mysql
+      MYSQL_PORT: 3306
+      MYSQL_USER: root
+      MYSQL_PASSWORD: ${MYSQL_ROOT_PASSWORD}
+      MYSQL_DATABASE: ${MYSQL_DATABASE}
+    entrypoint: ["/bin/bash", "-c"]
+    command: >
+      "echo 'Backup service ready. Run manually:
+        docker exec civic_mysql_backup /scripts/backup-db.sh
+        or schedule via cron.' && sleep infinity"
+    profiles:
+      - backup
+
+volumes:
+  mysql_data:
+  redis_data:
+  es_data:
+  backup_data:

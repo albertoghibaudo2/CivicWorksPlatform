@@ -1,0 +1,14 @@
+{
+  "@@locale": "en",
+  "@@last_modified": "2026-09-21T21:58:00.000Z",
+  "appTitle": {"value": "Civic Works", "description": "App title"},
+  "loginWelcome": {"value": "Welcome to Civic Works", "description": "Login welcome message"},
+  "dashboardHome": {"value": "Dashboard Home", "description": "Dashboard home label"},
+  "notifications": {"value": "Notifications", "description": "Notifications tab"},
+  "projects": {"value": "Projects", "description": "Projects tab"},
+  "profile": {"value": "Profile", "description": "Profile page title"},
+  "logout": {"value": "Logout", "description": "Logout button text"},
+  "createProject": {"value": "Create New Project", "description": "Create project action"},
+  "mapView": {"value": "Map View", "description": "Map view label"},
+  "feedUpdates": {"value": "Feed Updates", "description": "Feed updates title"}
+}
